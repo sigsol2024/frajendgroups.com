@@ -36,3 +36,11 @@ Pattern checks found no confirmed malicious redirect, encoded payload, `eval`/`F
 - Contact form submission, if present, may depend on WordPress/PHP and needs browser or endpoint validation. No static-compatible replacement was invented.
 - Static deployable content should be published from `frajendgroups.com/`, excluding PHP files (the two PHP captures have been quarantined). The remaining captured WordPress REST/feed/oEmbed files are static data but likely unnecessary for the public site; retain until their references and SEO purpose are confirmed.
 - No `.htaccess`, `.user.ini`, service worker, or executable binaries were identified by extension inventory.
+
+## Static cleanup actions (2026-11-30)
+
+The deployable directory now contains only the 14 confirmed content pages as HTML. 39 non-content HTML captures were moved, not deleted, to the sibling `frajend-security-quarantine/site-captures/` directory, with their original relative paths preserved: 14 shortlink redirects, 9 feeds, 5 page-not-found captures under plausible page names, 10 other error captures, and 1 WordPress REST root capture. The separate HTTrack root capture remains under `httrack-artifacts/`.
+
+On the 14 content pages, obsolete WordPress metadata pointing to feeds, REST/oEmbed endpoints, generator details, shortlinks, XML-RPC discovery, and pingbacks was removed. Page text, page-specific folders, CSS/JS/image references, and image files were left in place. No image files were removed or consolidated.
+
+Keep the existing `wp-content` and `wp-includes` paths for now: the captured pages reference them directly. The static pages still include captured WordPress/Elementor scripts and config containing REST/AJAX endpoint strings; those features need browser review before being treated as fully static. Google Maps and social/font providers remain third-party dependencies.
